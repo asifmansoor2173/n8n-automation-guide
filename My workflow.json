@@ -1,0 +1,65 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "03ca5408-2d90-40eb-b09a-e03a3c351f9f",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "072111d0-fe0b-43c9-9492-6ea4d9c4c9af",
+              "name": "MESSAGE",
+              "value": "MY FIRsT N8N WORKING MODEL",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "03caa979-0ca8-41bc-ae02-849c072b0b6a",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c94ca97c-0c2a-4b2d-b68e-4548404da181",
+  "meta": {
+    "instanceId": "dd55178bf680e372e6a71ea51be2c9b85db4b31f0a203c354905784256abff0e"
+  },
+  "nodeGroups": [],
+  "id": "I0RZwjg360ONZkKM",
+  "tags": []
+}

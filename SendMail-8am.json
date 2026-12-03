@@ -1,0 +1,141 @@
+{
+  "name": "SendMail-8am",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8f2fe82c-5595-4507-8730-a55c3ccf1558",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://httpbin.org/json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "724b795d-37f8-4c9a-8992-5d17be58cc67",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3346e341-6c20-4094-b38e-62fae973ed30",
+              "name": "Subject",
+              "value": "=Your Daily Brief - {{ $now.toFormat('dd MMM yyyy') }}",
+              "type": "string"
+            },
+            {
+              "id": "ddf36d42-0982-40d3-9b83-c8d2a49d9a72",
+              "name": "Body",
+              "value": "=Good morning! Today's title: {{ $json.slideshow.title }} by {{ $json.slideshow.author }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "25c47c8e-670c-4c2e-b71f-097ed09074c9",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "fromEmail": "asifmansoor2173@gmail.com",
+        "toEmail": "asifmansoor2173@gmail.com",
+        "subject": "={{ $json.Body }}",
+        "emailFormat": "text",
+        "text": "={{ $json.Body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        672,
+        0
+      ],
+      "id": "c5c31d08-3d5b-484d-9432-809ce7a3cb2a",
+      "name": "Send an Email",
+      "webhookId": "278146aa-b0a6-48ed-ae15-c0b60d9b1fdb",
+      "credentials": {
+        "smtp": {
+          "id": "ZP09VJumfMkki2ap",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "694ca295-7e2e-4dbb-bb6c-dadb25de8c5a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dd55178bf680e372e6a71ea51be2c9b85db4b31f0a203c354905784256abff0e"
+  },
+  "nodeGroups": [],
+  "id": "WRKsPtTHfc6xtdV8",
+  "tags": []
+}
