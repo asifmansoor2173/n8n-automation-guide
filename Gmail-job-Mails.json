@@ -1,0 +1,244 @@
+{
+  "name": "Gmail-job-Mails",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4ebd6407-1fbd-4565-9c76-9c5db94575e9",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": true,
+        "filters": {
+          "q": "is:unread (subject:job OR subject:vacancy OR subject:hiring OR subject:recruitment OR subject:opportunity OR from:naukri.com OR from:linkedin.com OR from:bayt.com OR from:gulftalent.com OR from:)"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "aa8e4c4f-302f-4e89-88ba-d82ca02de307",
+      "name": "Get many messages",
+      "webhookId": "2a7caf95-4733-403a-a533-84407f327b07",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PuGxezMD3BEAKXfe",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_7337197589167425036"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "76874d08-339e-40b9-9a87-1f925b729217",
+      "name": "Add label to message",
+      "webhookId": "047da1cc-ad8c-4f6c-9003-3194bde7b0c8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PuGxezMD3BEAKXfe",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "removeLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "INBOX"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        0
+      ],
+      "id": "6aee1741-bca2-417e-a5d7-a9c2f4a0f074",
+      "name": "Remove label from message",
+      "webhookId": "e1dd7d27-98e4-41ee-ad66-b7bdf0a93af0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PuGxezMD3BEAKXfe",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": true,
+        "filters": {
+          "q": "is:unread (subject:job OR subject:vacancy OR subject:hiring OR subject:recruitment OR subject:opportunity OR from:naukri.com OR from:linkedin.com OR from:bayt.com OR from:gulftalent.com OR from:noreply@jobzz.net OR from:jobs@jobsalert.shine.com OR from:noreply@jobsora.com OR from:mailer@jobleads.com OR from:jobs-noreply@linkedin.com)"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        160,
+        160
+      ],
+      "id": "6b4f5fdc-7226-471a-a385-b26174b40ccd",
+      "name": "Get many messages1",
+      "webhookId": "5b3cd735-46cf-400e-9cf4-3d9bbf7437c5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qWOI1ClLgDR09ywp",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_5671202057351227062"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        160
+      ],
+      "id": "923f69de-d1b6-41e5-9298-38573053456d",
+      "name": "Add label to message1",
+      "webhookId": "f4856c2f-c69e-40c6-bf44-2bc89b37454e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qWOI1ClLgDR09ywp",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "removeLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "INBOX"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        160
+      ],
+      "id": "875c6444-6c78-4999-ad8d-8b7f937a31ce",
+      "name": "Remove label from message1",
+      "webhookId": "513e40e3-5c62-4682-bc31-69beaa03b1ec",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qWOI1ClLgDR09ywp",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get many messages",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get many messages1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages": {
+      "main": [
+        [
+          {
+            "node": "Add label to message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add label to message": {
+      "main": [
+        [
+          {
+            "node": "Remove label from message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages1": {
+      "main": [
+        [
+          {
+            "node": "Add label to message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add label to message1": {
+      "main": [
+        [
+          {
+            "node": "Remove label from message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c610160f-1209-45e3-ac90-666bb78232b3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dd55178bf680e372e6a71ea51be2c9b85db4b31f0a203c354905784256abff0e"
+  },
+  "nodeGroups": [],
+  "id": "xNhQpqWqigCfnFDQ",
+  "tags": []
+}
