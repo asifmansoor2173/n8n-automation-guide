@@ -1,0 +1,145 @@
+{
+  "name": "N8n-AI-wf",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0923945e-ea3f-433b-9674-6e454dbe3925",
+      "name": "When chat message received",
+      "webhookId": "700795fb-c2df-4fb0-a2a5-05e9d1d6128d"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a career advisor for IT and telecom professionals.\nWhen given a job title, give: key skills, current market demand,\nand 3 tips for a CV and cover letter. Keep it concise."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "db09d544-4f78-4182-b3bf-47a02e80a39d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "6630574a-6d96-4e6d-82cc-ee4913fb1b7b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "dwqxn0x175aGKZ9J",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "5f7d502a-86ac-4ab5-805d-01a2dd10f8f9",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "additionalFields": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-serpapi.serpApiTool",
+      "typeVersion": 1,
+      "position": [
+        384,
+        208
+      ],
+      "id": "49236616-09ce-427c-bab7-6608ef239fcd",
+      "name": "Google search in SerpApi",
+      "credentials": {
+        "serpApi": {
+          "id": "MjecaaJeO98WGmSA",
+          "name": "SerpApi account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google search in SerpApi": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fa841f24-f9f8-4477-8cdf-8d5d47bffba6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dd55178bf680e372e6a71ea51be2c9b85db4b31f0a203c354905784256abff0e"
+  },
+  "nodeGroups": [],
+  "id": "E8yK1qZkAwC7Z4rC",
+  "tags": []
+}
